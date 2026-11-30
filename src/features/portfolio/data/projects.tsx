@@ -9,7 +9,10 @@ export const PROJECTS: Project[] = [
     },
     link: "https://www.sampasky.com.br",
     skills: ["Para AcesseFy", "Sampa Sky", "Agente de voz", "IoT"],
-    description: `Projeto para a AcesseFy no Sampa Sky, em São Paulo. O MANO fica na sala de reunião como um assistente de voz: anota os pedidos de quem está ali e manda para o restaurante, que serve na própria sala. Também controla a sala por IoT, como persianas, luz, TV e ar-condicionado.`,
+    description: `Projeto da AcesseFy no Sampa Sky, em São Paulo. Atuei em:
+- Agente de voz com IA para a sala de reunião, que anota pedidos e manda para o restaurante.
+- Automação da sala por IoT: persianas, luz, TV e ar-condicionado.
+- App desktop em Electron que se atualiza sozinho e tem manutenção remota.`,
     icon: <img src="/images/projects/sampasky.png" alt="" />,
   },
   {
@@ -27,9 +30,9 @@ export const PROJECTS: Project[] = [
       "GPU na nuvem",
       "Resend",
     ],
-    description: `Evento no Distrito Anhembi, em São Paulo, em que a AcesseFy apresentou seus totens de atendimento com IA. Trabalhei no desenvolvimento dos produtos que levamos para o estande.
-- Brinde para os visitantes: a pessoa tira uma foto no totem e vira um personagem 3D no cenário da profissão dela.
-- O vídeo é gerado na GPU da nossa própria infraestrutura e entregue por e-mail usando Resend.`,
+    description: `Evento no Distrito Anhembi, em São Paulo. Fui responsável por praticamente todo o desenvolvimento dos produtos do estande:
+- Totens de atendimento com IA.
+- Brinde com IA generativa: a foto tirada no totem vira um personagem 3D em vídeo, gerado na GPU da nossa própria infraestrutura e entregue por e-mail com Resend.`,
     icon: <img src="/images/projects/segsummit.png" alt="" />,
   },
   {
@@ -41,8 +44,8 @@ export const PROJECTS: Project[] = [
     },
     link: "https://iasec360.acessefy.com.br",
     skills: ["Para AcesseFy", "Evento", "Avatar de voz", "WhatsApp"],
-    description: `Projeto para a AcesseFy no evento IA SEC 360, voltado a síndicos de condomínio.
-- Um avatar de voz apresentava o evento, coletava nome, telefone e empresa e enviava o convite pelo WhatsApp.`,
+    description: `Evento para síndicos de condomínio. Fui responsável por praticamente todo o desenvolvimento:
+- Avatar de voz que apresentava o evento, fazia o cadastro conversando e enviava o convite pelo WhatsApp.`,
     icon: <img src="/images/projects/iasec360.png" alt="" />,
   },
 ]

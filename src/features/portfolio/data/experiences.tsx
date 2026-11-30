@@ -14,22 +14,24 @@ export const EXPERIENCES: Experience[] = [
         employmentPeriod: {
           start: "05.2025",
         },
-        description: `Startup de portaria autônoma com IA para condomínios residenciais e comerciais. Um agente de voz atende o visitante no totem, confere o rosto, chama o morador e libera a entrada. Atuo no sistema inteiro, do áudio em tempo real ao banco de dados, do app do morador ao deploy, e acompanho a operação depois que vai para o ar.
+        description: `Atuo em todas as camadas, do áudio em tempo real ao banco de dados, do app ao deploy, e acompanho a operação depois que vai para o ar. Sou o principal contribuidor dos repositórios centrais, com mais de 2.500 commits.
 
-Ajudei a construir desde o início a portaria autônoma da AcesseFy, que hoje faz mais de 1.000 atendimentos por voz por mês e tem mais de 7 mil moradores na base (out/2026).
-
-- Agente de voz multiagente (triagem, coleta de dados, foto e finalização), com ferramentas para os agentes de IA.
-- Ponte de chamadas de voz do WhatsApp até o agente com a API de chamadas da Meta, e interfone web com vídeo no app do morador.
-- API central com aprovação de visitas em tempo real.
-- Reconhecimento facial com prova de vida.
-- Desenvolvimento do portal administrativo.`,
+- **IA e agentes de voz:** agentes em tempo real com vários papéis e ferramentas (tool calling, MCP), reconhecimento e síntese de fala em português, e troca de modelo só depois de testar com gravações reais.
+- **Visão computacional:** reconhecimento facial com prova de vida em produção, ajustado para câmeras e luz do mundo real.
+- **IA generativa de vídeo:** avatares falantes gerados em GPU na nuvem, com mais de 2.000 falas em até 4 idiomas.
+- **Backend e integrações:** API central em NestJS e PostgreSQL com eventos em tempo real, integração com sistemas de terceiros e chamadas de voz pelo WhatsApp com a API da Meta.
+- **Web, mobile e desktop:** sistemas web e painéis em React, app Android e iOS publicado nas lojas com versões white label para parceiros, e apps desktop em Electron.
+- **IoT:** controle de ambientes por voz, como luz, ar-condicionado, TV e persianas.
+- **Infra e dados:** Docker em servidores Linux, deploy contínuo, diagnóstico em produção e relatórios em SQL sobre o uso.`,
         skills: [
           "TypeScript",
+          "Python",
           "NestJS",
           "Prisma",
           "PostgreSQL",
           "React 19",
           "React Native",
+          "Electron",
           "FastAPI",
           "WebSocket",
           "Docker",
