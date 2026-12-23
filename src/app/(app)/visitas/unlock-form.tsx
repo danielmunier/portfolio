@@ -1,12 +1,14 @@
 "use client"
 
-import { useEffect, useState, useTransition } from "react"
+import { useEffect, useEffectEvent, useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 
 import { IGNORE_VISITS_KEY } from "@/config/visits"
 
 import { unlock } from "./actions"
 
 export function UnlockForm() {
+  const router = useRouter()
   const [failed, setFailed] = useState(false)
   const [pending, startTransition] = useTransition()
 
@@ -15,17 +17,20 @@ export function UnlockForm() {
       const ok = await unlock(key)
       setFailed(!ok)
       // Whoever opens the panel is the owner: stop counting this browser.
-      if (ok) localStorage.setItem(IGNORE_VISITS_KEY, "1")
+      if (ok) {
+        localStorage.setItem(IGNORE_VISITS_KEY, "1")
+        // Takes the key out of the address bar.
+        router.replace("/visitas")
+      }
     })
   }
 
   // The key travels after the "#", which browsers never send to the server.
-  useEffect(() => {
+  const submitFromLink = useEffectEvent(() => {
     const key = location.hash.slice(1)
-    if (!key) return
-    history.replaceState(null, "", location.pathname)
-    submit(key)
-  }, [])
+    if (key) submit(key)
+  })
+  useEffect(() => submitFromLink(), [])
 
   return (
     <form action={(data) => submit(String(data.get("key") ?? "").trim())}>
