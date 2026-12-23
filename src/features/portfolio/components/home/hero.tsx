@@ -25,13 +25,11 @@ export function Hero({
   firstName,
   lastName,
   intro,
-  closing,
   orbiters,
 }: {
   firstName: string
   lastName: string
   intro: string
-  closing: string
   orbiters: Orbiter[]
 }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -40,7 +38,6 @@ export function Hero({
   const leftRef = useRef<HTMLSpanElement>(null)
   const rightRef = useRef<HTMLSpanElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
-  const closingRef = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -115,14 +112,14 @@ export function Hero({
       pointer.easedX += (pointer.x - pointer.easedX) * 0.05
       pointer.easedY += (pointer.y - pointer.easedY) * 0.05
 
-      const dive = smooth(0.05, 0.82, eased)
+      const dive = smooth(0.05, 0.98, eased)
       const base = width < height ? 17 : 11.5
       hole?.draw({
         time: clock,
         distance: base + (2.1 - base) * dive,
         tilt: 0.17 + pointer.easedY * 0.07 + dive * 0.25,
         roll: -0.12 + pointer.easedX * 0.06 - dive * 0.7,
-        fade: 1 - smooth(0.6, 0.84, eased),
+        fade: 1 - smooth(0.72, 1, eased),
       })
       place(eased)
 
@@ -134,8 +131,6 @@ export function Hero({
         `translateY(${part * 60}px)`,
         1 - smooth(0, 0.2, eased)
       )
-      const said = smooth(0.7, 0.86, eased)
-      move(closingRef.current, `scale(${0.86 + said * 0.14})`, said)
     }
 
     const loop = (time: number) => {
@@ -193,7 +188,7 @@ export function Hero({
   return (
     <section
       ref={sectionRef}
-      className="relative -mt-(--header-height) h-[260svh]"
+      className="relative -mt-(--header-height) h-[230svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-background">
         <canvas
@@ -239,15 +234,6 @@ export function Hero({
               <ArrowDownIcon aria-hidden className="size-4" />
             </a>
           </div>
-        </div>
-
-        <div className="pointer-events-none absolute inset-0 grid place-items-center px-6">
-          <p
-            ref={closingRef}
-            className="max-w-3xl text-center text-3xl/tight font-medium text-balance opacity-0 sm:text-5xl/tight"
-          >
-            {closing}
-          </p>
         </div>
       </div>
     </section>

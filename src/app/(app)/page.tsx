@@ -34,7 +34,6 @@ export default function HomePage() {
         firstName={USER.firstName}
         lastName={USER.lastName}
         intro="Desenvolvedor full stack no Rio de Janeiro. Faço agentes de voz com IA, visão computacional, APIs e apps web, mobile e desktop."
-        closing="Gosto de ver o que eu construo funcionando na mão de quem usa."
         orbiters={getOrbiters()}
       />
       <Commits />
