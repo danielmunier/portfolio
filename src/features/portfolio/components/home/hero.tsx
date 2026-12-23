@@ -17,6 +17,9 @@ const smooth = (from: number, to: number, value: number) => {
   return t * t * (3 - 2 * t)
 }
 
+// Same glide on 60 Hz and 120 Hz screens.
+const follow = (rate: number, seconds: number) => 1 - Math.exp(-rate * seconds)
+
 /**
  * Opening scene. The page sticks while scrolling pulls the visitor into the
  * hole: the cards fall first, then the name parts, then everything goes dark.
@@ -104,13 +107,15 @@ export function Hero({
       element.style.visibility = opacity < 0.01 ? "hidden" : "visible"
     }
 
-    const render = () => {
+    const render = (seconds = 0) => {
       const room = section.offsetHeight - height
       const target =
         room > 0 ? clamp(-section.getBoundingClientRect().top / room) : 0
-      eased = still.matches ? target : eased + (target - eased) * 0.14
-      pointer.easedX += (pointer.x - pointer.easedX) * 0.05
-      pointer.easedY += (pointer.y - pointer.easedY) * 0.05
+      eased = still.matches
+        ? target
+        : eased + (target - eased) * follow(24, seconds)
+      pointer.easedX += (pointer.x - pointer.easedX) * follow(6, seconds)
+      pointer.easedY += (pointer.y - pointer.easedY) * follow(6, seconds)
 
       const dive = smooth(0.05, 0.98, eased)
       const base = width < height ? 17 : 11.5
@@ -135,9 +140,10 @@ export function Hero({
 
     const loop = (time: number) => {
       frame = requestAnimationFrame(loop)
-      clock += last ? Math.min((time - last) / 1000, 0.1) : 0
+      const seconds = last ? Math.min((time - last) / 1000, 0.1) : 0
+      clock += seconds
       last = time
-      render()
+      render(seconds)
     }
 
     let visible = true
