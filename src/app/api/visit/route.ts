@@ -32,7 +32,9 @@ async function readSource(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const done = new Response(null, { status: 204 })
   const { isBot, browser, os } = userAgent(request)
-  if (isBot || !isSameOrigin(request)) return done
+  // Vercel screenshots each deployment with a headless Chrome.
+  const isHeadless = browser.name?.includes("Headless")
+  if (isBot || isHeadless || !isSameOrigin(request)) return done
 
   const { headers } = request
   const visit = {

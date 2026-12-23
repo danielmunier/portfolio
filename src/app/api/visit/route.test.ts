@@ -51,6 +51,7 @@ describe("POST /api/visit", () => {
 
   it("ignores bots and other origins", async () => {
     await visit({ "user-agent": "Googlebot/2.1" })
+    await visit({ "user-agent": CHROME.replace("Chrome/", "HeadlessChrome/") })
     await visit({ origin: "https://example.com" })
     expect(saveVisit).not.toHaveBeenCalled()
   })
