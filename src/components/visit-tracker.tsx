@@ -3,7 +3,8 @@
 import { useEffect } from "react"
 import { Analytics } from "@vercel/analytics/next"
 
-const IGNORE_KEY = "ignore-visits"
+import { IGNORE_VISITS_KEY } from "@/config/visits"
+
 const SENT_KEY = "visit-sent"
 
 function getSource() {
@@ -16,10 +17,11 @@ function getSource() {
 
 /** Opening the site once with ?eu=1 stops counting this browser (?eu=0 undoes). */
 function isIgnored() {
+  if (location.pathname.startsWith("/visitas")) return true
   const own = new URLSearchParams(location.search).get("eu")
-  if (own === "1") localStorage.setItem(IGNORE_KEY, "1")
-  if (own === "0") localStorage.removeItem(IGNORE_KEY)
-  return localStorage.getItem(IGNORE_KEY) === "1"
+  if (own === "1") localStorage.setItem(IGNORE_VISITS_KEY, "1")
+  if (own === "0") localStorage.removeItem(IGNORE_VISITS_KEY)
+  return localStorage.getItem(IGNORE_VISITS_KEY) === "1"
 }
 
 export function VisitTracker() {

@@ -1,7 +1,14 @@
-import type * as NextServer from "next/server"
 import { NextRequest } from "next/server"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import type * as NextServer from "next/server"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
+import { isValidKey } from "@/lib/visits-access"
+
+import { POST } from "./route"
+
+const { saveVisit } = vi.hoisted(() => ({ saveVisit: vi.fn() }))
+
+vi.mock("@/lib/visits", () => ({ saveVisit }))
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof NextServer>()),
   after: (task: () => unknown) => task(),
@@ -10,10 +17,7 @@ vi.mock("next/server", async (importOriginal) => ({
 const CHROME =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-const fetchMock = vi.fn(async () => new Response("{}"))
-
-async function visit(headers: Record<string, string> = {}) {
-  const { POST } = await import("./route")
+function visit(headers: Record<string, string> = {}, source = "github.com") {
   return POST(
     new NextRequest("https://danielmunier.com.br/api/visit", {
       method: "POST",
@@ -26,45 +30,42 @@ async function visit(headers: Record<string, string> = {}) {
         "x-vercel-ip-country": "BR",
         ...headers,
       },
-      body: JSON.stringify({ source: "github.com" }),
+      body: JSON.stringify({ source }),
     })
   )
 }
 
 describe("POST /api/visit", () => {
-  beforeEach(() => {
-    vi.resetModules()
-    fetchMock.mockClear()
-    vi.stubGlobal("fetch", fetchMock)
-    vi.stubEnv("VISIT_TELEGRAM_BOT_TOKEN", "test-token")
-    vi.stubEnv("VISIT_TELEGRAM_CHAT_ID", "1")
-  })
+  beforeEach(() => saveVisit.mockReset())
 
-  afterEach(() => {
-    vi.unstubAllGlobals()
-    vi.unstubAllEnvs()
-  })
-
-  it("sends place, source and device", async () => {
+  it("saves place, source and device", async () => {
     expect((await visit()).status).toBe(204)
-    expect(fetchMock).toHaveBeenCalledOnce()
-    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
-    const { text } = JSON.parse(String(init.body)) as { text: string }
-    expect(text).toBe(
-      "Visita no danielmunier.com.br\nLocal: Niterói, RJ, Brasil\nVeio de: github.com\nAparelho: Chrome, Windows"
-    )
+    expect(saveVisit).toHaveBeenCalledExactlyOnceWith({
+      city: "Niterói",
+      region: "RJ",
+      country: "BR",
+      source: "github.com",
+      device: "Chrome, Windows",
+    })
   })
 
-  it("ignores bots, other origins and a missing token", async () => {
+  it("ignores bots and other origins", async () => {
     await visit({ "user-agent": "Googlebot/2.1" })
     await visit({ origin: "https://example.com" })
-    vi.stubEnv("VISIT_TELEGRAM_BOT_TOKEN", "")
-    await visit()
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(saveVisit).not.toHaveBeenCalled()
   })
 
-  it("stops at 30 messages per hour", async () => {
-    for (let i = 0; i < 35; i++) await visit()
-    expect(fetchMock).toHaveBeenCalledTimes(30)
+  it("survives a malformed city and cleans the source", async () => {
+    await visit({ "x-vercel-ip-city": "%E0%A4%A" }, "<b>x</b>\n.com")
+    expect(saveVisit).toHaveBeenCalledWith(
+      expect.objectContaining({ city: "%E0%A4%A", source: "bxb.com" })
+    )
+  })
+})
+
+describe("isValidKey", () => {
+  it("rejects missing and wrong keys", () => {
+    expect(isValidKey(undefined)).toBe(false)
+    expect(isValidKey("errada")).toBe(false)
   })
 })
