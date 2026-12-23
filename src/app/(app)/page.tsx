@@ -36,9 +36,9 @@ export default function HomePage() {
         intro="Desenvolvedor full stack no Rio de Janeiro. Faço agentes de voz com IA, visão computacional, APIs e apps web, mobile e desktop."
         orbiters={getOrbiters()}
       />
+      <Experience />
       <Commits />
       <Projects />
-      <Experience />
       <Stack />
       <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 md:grid-cols-[2fr_3fr]">
         <Education />

@@ -21,12 +21,12 @@ export const META_THEME_COLORS = {
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Projetos",
-    href: "/#projects",
-  },
-  {
     title: "Experiência",
     href: "/#experience",
+  },
+  {
+    title: "Projetos",
+    href: "/#projects",
   },
   {
     title: "Stack",

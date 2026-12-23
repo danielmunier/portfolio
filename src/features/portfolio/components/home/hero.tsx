@@ -227,7 +227,7 @@ export function Hero({
               {intro}
             </p>
             <a
-              href="#commits"
+              href="#experience"
               className="flex items-center gap-2 border border-frame bg-background/75 px-4 py-3 font-pixel text-sm backdrop-blur-md hover:border-game hover:text-game"
             >
               Role para entrar
