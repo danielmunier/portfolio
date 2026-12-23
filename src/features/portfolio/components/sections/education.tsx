@@ -9,7 +9,7 @@ import { Window } from "../window"
 
 export function Education() {
   return (
-    <Window id="education" index={6} title="Formação">
+    <Window id="education" title="Formação">
       <ul className="space-y-4">
         {EDUCATION.map((education) => (
           <li key={education.id} className="flex items-center gap-3">

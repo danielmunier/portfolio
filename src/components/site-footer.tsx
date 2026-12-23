@@ -4,8 +4,8 @@ import { USER } from "@/features/portfolio/data/user"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-frame">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 font-pixel text-xs text-muted-foreground uppercase">
+    <footer className="border-t border-frame">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 font-pixel text-xs text-muted-foreground uppercase max-xl:pr-16">
         <span>
           {USER.displayName} · {new Date().getFullYear()}
         </span>

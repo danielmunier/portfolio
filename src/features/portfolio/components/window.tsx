@@ -1,15 +1,13 @@
 import { cn } from "@/lib/utils"
 
-/** Section frame: thick border, hard shadow and a pixel title bar. */
+/** Framed block with a pixel title bar. */
 export function Window({
   id,
-  index,
   title,
   className,
   children,
 }: {
   id: string
-  index: number
   title: string
   className?: string
   children: React.ReactNode
@@ -18,19 +16,16 @@ export function Window({
     <section
       id={id}
       className={cn(
-        "scroll-mt-[calc(var(--header-height)+1.5rem)] border-2 border-frame bg-card shadow-[6px_6px_0_0_var(--frame-shadow)]",
+        "scroll-mt-[calc(var(--header-height)+1.5rem)] border border-frame bg-card/80 backdrop-blur-sm",
         className
       )}
     >
-      <header className="flex items-center justify-between gap-4 border-b-2 border-frame px-4 py-2 font-pixel text-sm uppercase">
+      <header className="flex items-center justify-between gap-4 border-b border-frame px-5 py-3 font-pixel text-lg">
         <h2>
           <a href={`#${id}`} className="hover:text-game">
             {title}
           </a>
         </h2>
-        <span className="text-muted-foreground" aria-hidden>
-          {String(index).padStart(2, "0")}
-        </span>
       </header>
       <div className="p-4 sm:p-5">{children}</div>
     </section>

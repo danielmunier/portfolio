@@ -16,21 +16,21 @@ export const SITE_INFO = {
 
 export const META_THEME_COLORS = {
   light: "#f3efe4",
-  dark: "#0c0f0d",
+  dark: "#050806",
 }
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Stack",
-    href: "/#stack",
+    title: "Projetos",
+    href: "/#projects",
   },
   {
     title: "Experiência",
     href: "/#experience",
   },
   {
-    title: "Projetos",
-    href: "/#projects",
+    title: "Stack",
+    href: "/#stack",
   },
 ]
 

@@ -4,14 +4,18 @@ import type { ProfilePage, WithContext } from "schema-dts"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
 import { AnimatedTitle } from "@/components/animated-title"
-import { PlayerCard } from "@/features/portfolio/components/player-card"
-import { About } from "@/features/portfolio/components/sections/about"
+import { Commits } from "@/features/portfolio/components/home/commits"
+import { Contact } from "@/features/portfolio/components/home/contact"
+import { Experience } from "@/features/portfolio/components/home/experience"
+import { Hero } from "@/features/portfolio/components/home/hero"
+import { Projects } from "@/features/portfolio/components/home/projects"
+import { Stack } from "@/features/portfolio/components/home/stack"
+import { PixelBug } from "@/features/portfolio/components/pixel-bug"
 import { Certifications } from "@/features/portfolio/components/sections/certifications"
-import { Commits } from "@/features/portfolio/components/sections/commits"
 import { Education } from "@/features/portfolio/components/sections/education"
-import { Experience } from "@/features/portfolio/components/sections/experience"
-import { Projects } from "@/features/portfolio/components/sections/projects"
-import { Stack } from "@/features/portfolio/components/sections/stack"
+import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { PROJECTS } from "@/features/portfolio/data/projects"
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
 import { USER } from "@/features/portfolio/data/user"
 
 export const metadata: Metadata = {
@@ -26,22 +30,45 @@ export default function HomePage() {
       <JsonLdScript data={getProfilePageJsonLd()} />
       <AnimatedTitle title={USER.displayName} />
 
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[22rem_1fr] lg:items-start">
-        <aside className="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
-          <PlayerCard />
-        </aside>
-
-        <div className="min-w-0 space-y-8">
-          <About />
-          <Commits />
-          <Stack />
-          <Experience />
-          <Projects />
-          <Education />
-          <Certifications />
-        </div>
+      <Hero
+        firstName={USER.firstName}
+        lastName={USER.lastName}
+        intro="Desenvolvedor full stack no Rio de Janeiro. Faço agentes de voz com IA, visão computacional, APIs e apps web, mobile e desktop."
+        closing="Gosto de ver o que eu construo funcionando na mão de quem usa."
+        orbiters={getOrbiters()}
+      />
+      <Commits />
+      <Projects />
+      <Experience />
+      <Stack />
+      <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 md:grid-cols-[2fr_3fr]">
+        <Education />
+        <Certifications />
       </div>
+      <Contact />
     </>
+  )
+}
+
+/** Everything circling the hole is real: projects, companies and tools. */
+function getOrbiters() {
+  const work = [
+    ...PROJECTS.map(({ id, title, icon }) => ({ id, label: title, icon })),
+    ...EXPERIENCES.map(({ id, companyName, companyLogo }) => ({
+      id,
+      label: companyName,
+      icon: <img src={companyLogo} alt="" />,
+    })),
+    { id: "bug", label: "bug", icon: <PixelBug className="text-red-500" /> },
+  ]
+  const tools = TECH_STACK.filter(({ key }) =>
+    ["typescript", "python", "react", "nestjs", "electron", "nodejs"].includes(
+      key
+    )
+  ).map(({ key, title, icon }) => ({ id: key, label: title, icon }))
+
+  return work.flatMap((item, index) =>
+    tools[index] ? [item, tools[index]] : [item]
   )
 }
 

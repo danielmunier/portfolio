@@ -7,11 +7,11 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
-      enableSystem
+      forcedTheme="dark"
       disableTransitionOnChange
       enableColorScheme
       storageKey="theme"
-      defaultTheme="system"
+      defaultTheme="dark"
       attribute="class"
     >
       <TooltipProvider>{children}</TooltipProvider>

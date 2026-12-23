@@ -68,11 +68,11 @@
   --frame-shadow: #16130f;
   /* Green on paper reads far weaker than green on black, so the digits need more opacity here. */
   --binary-field-gain: 2;
-  --header-height: --spacing(15);
+  --header-height: --spacing(18);
 }
 
 .dark {
-  --background: #0c0f0d;
+  --background: #050806;
   --foreground: #e6efe8;
   --primary: #e6efe8;
   --primary-foreground: #0c0f0d;
@@ -80,7 +80,7 @@
   --secondary-foreground: #e6efe8;
   --muted: #1a211c;
   --muted-foreground: #8a9a8e;
-  --card: #121714;
+  --card: #0c110e;
   --card-foreground: #e6efe8;
   --popover: #121714;
   --popover-foreground: #e6efe8;
@@ -149,4 +149,48 @@
   --typeset-flow: 1em;
 
   font-size: var(--typeset-size);
+}
+
+/* Blocks rise as they enter the screen, driven by the scroll itself. Browsers
+   without scroll timelines just show them in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scene-rise {
+      animation: scene-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes scene-rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(3.5rem);
+  }
+}
+
+.belt-track {
+  animation: belt 38s linear infinite;
+}
+.belt[data-reverse] .belt-track {
+  animation-direction: reverse;
+}
+.belt:hover .belt-track,
+.belt:focus-within .belt-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .belt {
+    overflow-x: auto;
+  }
+  .belt-track {
+    animation: none;
+  }
+}
+
+@keyframes belt {
+  to {
+    transform: translateX(-100%);
+  }
 }

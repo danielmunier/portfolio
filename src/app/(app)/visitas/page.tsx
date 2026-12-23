@@ -134,7 +134,7 @@ export default async function VisitsPage() {
   if (!isValidKey(store.get(ACCESS_COOKIE)?.value)) {
     return (
       <div className="mx-auto max-w-md px-4 py-16">
-        <Window id="unlock" index={0} title="Visitas">
+        <Window id="unlock" title="Visitas">
           <UnlockForm />
         </Window>
       </div>
@@ -168,21 +168,21 @@ export default async function VisitsPage() {
           </div>
         ))}
       </dl>
-      <Window id="days" index={1} title="Por dia">
+      <Window id="days" title="Por dia">
         <DayChart days={stats.days} />
       </Window>
       <div className="grid items-start gap-8 lg:grid-cols-3">
-        <Window id="places" index={2} title="De onde são">
+        <Window id="places" title="De onde são">
           <Ranking items={stats.places} />
         </Window>
-        <Window id="sources" index={3} title="Por onde vieram">
+        <Window id="sources" title="Por onde vieram">
           <Ranking items={stats.sources} />
         </Window>
-        <Window id="devices" index={4} title="Aparelhos">
+        <Window id="devices" title="Aparelhos">
           <Ranking items={stats.devices} />
         </Window>
       </div>
-      <Window id="recent" index={5} title="Últimas 50">
+      <Window id="recent" title="Últimas 50">
         <RecentVisits visits={stats.recent} />
       </Window>
       <p className="text-sm text-muted-foreground">

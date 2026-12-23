@@ -36,7 +36,6 @@ export function Certifications() {
   return (
     <Window
       id="certifications"
-      index={7}
       title="Certificações"
       className="group/recognition"
     >

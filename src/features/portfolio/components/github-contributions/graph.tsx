@@ -35,16 +35,14 @@ function lastWeeks(data: Activity[], weeks: number) {
   return data.filter((activity) => parseISO(activity.date) >= from)
 }
 
-// GitHub's own greens, swapped in for every block (graph and legend) while the
-// section is hovered.
-const HOVER_PALETTE = [
+// GitHub's own greens, swapped in for every block (graph and legend).
+const PALETTE = [
   "[--contrib-1:#9be9a8] [--contrib-2:#40c463] [--contrib-3:#30a14e] [--contrib-4:#216e39]",
   "dark:[--contrib-1:#0e4429] dark:[--contrib-2:#006d32] dark:[--contrib-3:#26a641] dark:[--contrib-4:#39d353]",
-  "**:data-level:transition-[fill] **:data-level:duration-300",
-  'group-hover/contrib:**:data-[level="1"]:fill-(--contrib-1)',
-  'group-hover/contrib:**:data-[level="2"]:fill-(--contrib-2)',
-  'group-hover/contrib:**:data-[level="3"]:fill-(--contrib-3)',
-  'group-hover/contrib:**:data-[level="4"]:fill-(--contrib-4)',
+  '**:data-[level="1"]:fill-(--contrib-1)!',
+  '**:data-[level="2"]:fill-(--contrib-2)!',
+  '**:data-[level="3"]:fill-(--contrib-3)!',
+  '**:data-[level="4"]:fill-(--contrib-4)!',
 ].join(" ")
 
 export function GitHubContributionGraph({
@@ -59,7 +57,7 @@ export function GitHubContributionGraph({
   }
 
   return (
-    <figure className={HOVER_PALETTE}>
+    <figure className={PALETTE}>
       <ContributionGraph
         className="gap-3"
         data={data}

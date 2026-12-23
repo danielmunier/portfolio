@@ -17,20 +17,21 @@ const getCachedContributions = unstable_cache(
     const apiUrl =
       process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL || DEFAULT_API_URL
 
-    try {
-      const res = await fetch(`${apiUrl}/${username}?y=last`)
-      if (!res.ok) return []
-      const data = (await res.json()) as GitHubContributionsResponse
-      return data.contributions ?? []
-    } catch {
-      // The graph hides itself when there is no data.
-      return []
-    }
+    const res = await fetch(`${apiUrl}/${username}?y=last`)
+    // Throwing keeps a failed answer out of the cache for the whole day.
+    if (!res.ok) throw new Error(`GitHub contributions: ${res.status}`)
+    const data = (await res.json()) as GitHubContributionsResponse
+    return data.contributions ?? []
   },
   ["github-contributions"],
   { revalidate: 86400 } // Cache for 1 day (86400 seconds)
 )
 
-export function getGitHubContributions() {
-  return getCachedContributions(GITHUB_USERNAME)
+export async function getGitHubContributions(): Promise<Activity[]> {
+  try {
+    return await getCachedContributions(GITHUB_USERNAME)
+  } catch {
+    // The graph hides itself when there is no data.
+    return []
+  }
 }
